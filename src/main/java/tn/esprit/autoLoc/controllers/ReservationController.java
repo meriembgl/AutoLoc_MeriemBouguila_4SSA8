@@ -1,0 +1,44 @@
+
+package tn.esprit.autoLoc.controllers;
+
+import lombok.AllArgsConstructor;
+import org.springframework.web.bind.annotation.*;
+import tn.esprit.autoLoc.entities.Reservation;
+import tn.esprit.autoLoc.Services.ReservationService;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/Reservation")
+@AllArgsConstructor
+public class ReservationController {
+
+    private ReservationService reservationService;
+
+    @PostMapping("/ajouterReservation")
+    public Reservation ajouterReservation(
+            @RequestBody Reservation reservation) {
+        return reservationService.ajouterReservation(reservation);
+    }
+
+    @DeleteMapping("/supprimerReservation/{id}")
+    public void supprimerReservation(@PathVariable Long id) {
+        reservationService.supprimerReservation(id);
+    }
+
+    @GetMapping("/recupererReservations")
+    public List<Reservation> recupererReservations() {
+        return reservationService.recupererToutesLesReservations();
+    }
+
+    @GetMapping("/recupererReservation/{id}")
+    public Reservation recupererReservationParId(@PathVariable Long id) {
+        return reservationService.recupererReservationParId(id);
+    }
+
+    @PutMapping("/modifierReservation")
+    public Reservation modifierReservation(
+            @RequestBody Reservation reservation) {
+        return reservationService.modifierReservation(reservation);
+    }
+}
