@@ -29,9 +29,15 @@ public class AgenceController {
         return agenceService.recupereAgence();
     }
 
+    @GetMapping("/recupererAgencesParVille/{ville}")
+    public List<Agence> recupererAgencesParVille(@PathVariable String ville) {
+        return agenceService.recupereAgenceParVille(ville);
+    }
+
     @PutMapping("/modifierAgence")
     public Agence modifierAgence(
             @RequestBody Agence agence) {
         return agenceService.modifAgence(agence);
     }
+
 }

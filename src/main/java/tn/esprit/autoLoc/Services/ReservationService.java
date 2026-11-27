@@ -3,7 +3,9 @@ package tn.esprit.autoLoc.Services;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tn.esprit.autoLoc.Repositories.ClientRepositorie;
 import tn.esprit.autoLoc.Repositories.ReservationRepositorie;
+import tn.esprit.autoLoc.entities.Client;
 import tn.esprit.autoLoc.entities.Reservation;
 
 import java.util.List;
@@ -14,6 +16,7 @@ import java.util.List;
 public class ReservationService implements IReservationService {
 
     private final ReservationRepositorie reservationRepo;
+    private final ClientRepositorie clientRepo;
 
     @Override
     public Reservation ajouterReservation(Reservation reservation) {
@@ -50,4 +53,15 @@ public class ReservationService implements IReservationService {
         }
         reservationRepo.deleteById(id);
     }
+
+    @Override
+    public void affecterClientAReservation(Long idClient, Long idReservation) {
+        Reservation reservation = reservationRepo.findById(idReservation)
+                .orElseThrow(() -> new RuntimeException("Réservation introuvable : " + idReservation));
+        Client client = clientRepo.findById(idClient)
+                .orElseThrow(() -> new RuntimeException("Client introuvable : " + idClient));
+        reservation.setClient(client);
+        reservationRepo.save(reservation);
+    }
+
 }

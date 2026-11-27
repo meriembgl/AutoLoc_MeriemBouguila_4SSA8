@@ -39,4 +39,5 @@ public class EquipementController {
     public Equipement modifierEquipement(@RequestBody Equipement equipement) {
         return equipementService.modifierEquipement(equipement);
     }
+
 }

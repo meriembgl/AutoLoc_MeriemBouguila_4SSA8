@@ -9,4 +9,6 @@ public interface IContratService {
     Contrat recupererContratParId(Long id);
     List<Contrat> recupererTousLesContrats();
     void supprimerContrat(Long id);
+    void affecterContratAReservation(Long idContrat, Long idReservation);
+    void desaffecterContratDeReservation(Long idReservation);
 }

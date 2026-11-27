@@ -50,4 +50,5 @@ public class EquipementService implements IEquipementService {
         }
         equipementRepo.deleteById(id);
     }
+
 }

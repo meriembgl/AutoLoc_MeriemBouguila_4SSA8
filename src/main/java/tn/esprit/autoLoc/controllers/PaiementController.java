@@ -39,4 +39,11 @@ public class PaiementController {
     public Paiement modifierPaiement(@RequestBody Paiement paiement) {
         return paiementService.modifierPaiement(paiement);
     }
+
+    @PutMapping("/affecterPaiementAContrat/{idPaiement}/{idContrat}")
+    public void affecterPaiementAContrat(
+            @PathVariable Long idPaiement,
+            @PathVariable Long idContrat) {
+        paiementService.affecterPaiementAContrat(idPaiement, idContrat);
+    }
 }

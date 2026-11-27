@@ -9,4 +9,5 @@ public interface IAgenceService {
     void supprimerAgence(Long id);
     List<Agence> recupereAgence ();
     Agence modifAgence(Agence agence);
+    List<Agence> recupereAgenceParVille (String Ville);
 }

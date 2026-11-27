@@ -41,4 +41,11 @@ public class ReservationController {
             @RequestBody Reservation reservation) {
         return reservationService.modifierReservation(reservation);
     }
+
+    @PutMapping("/affecterClientAReservation/{idClient}/{idReservation}")
+    public void affecterClientAReservation(
+            @PathVariable Long idClient,
+            @PathVariable Long idReservation) {
+        reservationService.affecterClientAReservation(idClient, idReservation);
+    }
 }

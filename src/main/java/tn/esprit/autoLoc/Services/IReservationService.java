@@ -9,4 +9,5 @@ public interface IReservationService {
     Reservation recupererReservationParId(Long id);
     List<Reservation> recupererToutesLesReservations();
     void supprimerReservation(Long id);
+    void affecterClientAReservation(Long idClient, Long idReservation);
 }

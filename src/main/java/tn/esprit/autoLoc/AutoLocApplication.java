@@ -1,13 +1,13 @@
-package tn.esprit.autoLoc;
+package tn.esprit.autoloc;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class EspritApplication {
+public class AutoLocApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(EspritApplication.class, args);
+		SpringApplication.run(AutoLocApplication.class, args);
 	}
 
 }

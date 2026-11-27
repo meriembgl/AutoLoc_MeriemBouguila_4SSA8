@@ -2,14 +2,16 @@ package tn.esprit.autoLoc.Services;
 
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoLoc.Repositories.AgenceRepositorie;
 import tn.esprit.autoLoc.entities.Agence;
 
 import java.util.List;
 @Service
 @AllArgsConstructor
+@Transactional
 public class AgenceService implements IAgenceService {
-    private AgenceRepositorie agenceRepo;
+    private final AgenceRepositorie agenceRepo;
     @Override
     public Agence ajouterAgence(Agence agence) {
         return agenceRepo.save(agence);
@@ -30,5 +32,11 @@ public class AgenceService implements IAgenceService {
     public Agence modifAgence(Agence agence) {
 
         return null;
+    }
+
+    @Override
+    public List<Agence> recupereAgenceParVille(String Ville) {
+        List<Agence> agences = agenceRepo.findByVille(Ville);
+        return agences;
     }
 }
