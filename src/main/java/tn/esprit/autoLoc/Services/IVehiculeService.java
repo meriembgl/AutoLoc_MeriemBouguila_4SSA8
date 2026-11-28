@@ -20,4 +20,5 @@ public interface IVehiculeService {
     List<Vehicule> recupereVehiculeParCategorie(CategorieVehicule categorie);
     List<Vehicule> recupereVehiculeParStatut(StatutVehicule statut);
     List<Vehicule> getVehiculesByAgence(Long idAgence);
+    List<Object[]> countVehiculesByAgence();
 }

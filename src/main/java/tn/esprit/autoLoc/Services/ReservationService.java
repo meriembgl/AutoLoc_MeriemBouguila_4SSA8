@@ -64,4 +64,16 @@ public class ReservationService implements IReservationService {
         reservationRepo.save(reservation);
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<Reservation> getReservationsByClient(Long idClient) {
+        return reservationRepo.getReservationsByClient(idClient);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Object[]> countReservationsByClient() {
+        return reservationRepo.countReservationsByClient();
+    }
+
 }

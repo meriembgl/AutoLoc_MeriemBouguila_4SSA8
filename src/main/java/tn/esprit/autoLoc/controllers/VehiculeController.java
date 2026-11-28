@@ -52,9 +52,14 @@ public class VehiculeController {
         return vehiculeService.recupereVehiculeParStatut(statut);
     }
 
-    @GetMapping("/getVehiculesByAgence/{idAgence}")
+    @GetMapping( "/getVehiculesByAgence/{idAgence}")
     public List<Vehicule> getVehiculesByAgence(@PathVariable Long idAgence) {
         return vehiculeService.getVehiculesByAgence(idAgence);
+    }
+
+    @GetMapping("/countVehiculesByAgence")
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeService.countVehiculesByAgence();
     }
 
     @PutMapping("/modifierVehicule")

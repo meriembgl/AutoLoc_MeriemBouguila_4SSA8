@@ -10,4 +10,6 @@ public interface IReservationService {
     List<Reservation> recupererToutesLesReservations();
     void supprimerReservation(Long id);
     void affecterClientAReservation(Long idClient, Long idReservation);
+    List<Reservation> getReservationsByClient(Long idClient);
+    List<Object[]> countReservationsByClient();
 }

@@ -114,4 +114,10 @@ public class VehiculeService implements IVehiculeService {
     public List<Vehicule> getVehiculesByAgence(Long idAgence) {
         return vehiculeRepo.getVehiculesByAgence(idAgence);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeRepo.countVehiculesByAgence();
+    }
 }
