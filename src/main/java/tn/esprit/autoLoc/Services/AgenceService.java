@@ -39,4 +39,10 @@ public class AgenceService implements IAgenceService {
         List<Agence> agences = agenceRepo.findByVille(Ville);
         return agences;
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Agence> rechercherAgencesParNomSeTerminantPar(String suffixe) {
+        return agenceRepo.findByNomEndingWith(suffixe);
+    }
 }

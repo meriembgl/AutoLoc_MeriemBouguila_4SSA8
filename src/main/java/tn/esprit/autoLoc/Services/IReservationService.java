@@ -2,6 +2,7 @@ package tn.esprit.autoLoc.Services;
 
 import tn.esprit.autoLoc.entities.Reservation;
 import java.util.List;
+import java.time.LocalDate;
 
 public interface IReservationService {
     Reservation ajouterReservation(Reservation reservation);
@@ -12,4 +13,6 @@ public interface IReservationService {
     void affecterClientAReservation(Long idClient, Long idReservation);
     List<Reservation> getReservationsByClient(Long idClient);
     List<Object[]> countReservationsByClient();
+    List<Reservation> rechercherReservationsDebutApres(LocalDate date);
+    List<Reservation> rechercherReservationsFinAvant(LocalDate date);
 }

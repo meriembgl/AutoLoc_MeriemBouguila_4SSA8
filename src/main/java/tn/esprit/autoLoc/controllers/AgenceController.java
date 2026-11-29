@@ -34,6 +34,11 @@ public class AgenceController {
         return agenceService.recupereAgenceParVille(ville);
     }
 
+    @GetMapping("/nomSeTerminePar/{suffixe}")
+    public List<Agence> rechercherParNomSeTerminantPar(@PathVariable String suffixe) {
+        return agenceService.rechercherAgencesParNomSeTerminantPar(suffixe);
+    }
+
     @PutMapping("/modifierAgence")
     public Agence modifierAgence(
             @RequestBody Agence agence) {

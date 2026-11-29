@@ -10,4 +10,5 @@ public interface IAgenceService {
     List<Agence> recupereAgence ();
     Agence modifAgence(Agence agence);
     List<Agence> recupereAgenceParVille (String Ville);
+    List<Agence> rechercherAgencesParNomSeTerminantPar(String suffixe);
 }

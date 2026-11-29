@@ -9,4 +9,6 @@ import java.util.List;
 @Repository
 public interface AgenceRepositorie extends JpaRepository<Agence, Long> {
     List<Agence> findByVille(String ville);
+
+    List<Agence> findByNomEndingWith(String suffixe);
 }

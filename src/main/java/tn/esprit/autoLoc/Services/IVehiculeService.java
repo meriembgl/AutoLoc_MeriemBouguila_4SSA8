@@ -21,4 +21,14 @@ public interface IVehiculeService {
     List<Vehicule> recupereVehiculeParStatut(StatutVehicule statut);
     List<Vehicule> getVehiculesByAgence(Long idAgence);
     List<Object[]> countVehiculesByAgence();
+    List<Vehicule> rechercherVehiculesParMarqueContenant(String marque);
+    List<Vehicule> rechercherVehiculesParModeleCommencantPar(String modele);
+    List<Vehicule> rechercherVehiculesTarifSuperieurA100();
+    List<Vehicule> rechercherVehiculesTarifInferieurA50();
+    List<Vehicule> rechercherVehiculesTarifSuperieurOuEgalA80();
+    List<Vehicule> rechercherVehiculesDisponiblesParMarque(String marque);
+    List<Vehicule> rechercherVehiculesSUVouBerline();
+    List<Vehicule> rechercherVehiculesParMarqueTarifInferieurA100(String marque);
+    List<Vehicule> recupererVehiculesDisponiblesParTarifCroissant();
+    List<Vehicule> recupererVehiculesParTarifDecroissant();
 }

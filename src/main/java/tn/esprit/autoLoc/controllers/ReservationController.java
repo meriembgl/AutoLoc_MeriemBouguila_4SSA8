@@ -7,6 +7,7 @@ import tn.esprit.autoLoc.entities.Reservation;
 import tn.esprit.autoLoc.Services.ReservationService;
 
 import java.util.List;
+import java.time.LocalDate;
 
 @RestController
 @RequestMapping("/Reservation")
@@ -44,6 +45,16 @@ public class ReservationController {
     @GetMapping("/countReservationsByClient")
     public List<Object[]> countReservationsByClient() {
         return reservationService.countReservationsByClient();
+    }
+
+    @GetMapping("/dateDebutApres/{date}")
+    public List<Reservation> rechercherDebutApres(@PathVariable LocalDate date) {
+        return reservationService.rechercherReservationsDebutApres(date);
+    }
+
+    @GetMapping("/dateFinAvant/{date}")
+    public List<Reservation> rechercherFinAvant(@PathVariable LocalDate date) {
+        return reservationService.rechercherReservationsFinAvant(date);
     }
 
     @PutMapping("/modifierReservation")

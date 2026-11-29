@@ -13,6 +13,7 @@ import tn.esprit.autoLoc.entities.enums.CategorieVehicule;
 import tn.esprit.autoLoc.entities.enums.StatutVehicule;
 
 import java.util.List;
+import java.math.BigDecimal;
 
 @Service
 @RequiredArgsConstructor
@@ -119,5 +120,65 @@ public class VehiculeService implements IVehiculeService {
     @Transactional(readOnly = true)
     public List<Object[]> countVehiculesByAgence() {
         return vehiculeRepo.countVehiculesByAgence();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> rechercherVehiculesParMarqueContenant(String marque) {
+        return vehiculeRepo.findByMarqueContaining(marque);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> rechercherVehiculesParModeleCommencantPar(String modele) {
+        return vehiculeRepo.findByModeleStartingWith(modele);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> rechercherVehiculesTarifSuperieurA100() {
+        return vehiculeRepo.findByTarifJournalierGreaterThan(new BigDecimal("100"));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> rechercherVehiculesTarifInferieurA50() {
+        return vehiculeRepo.findByTarifJournalierLessThan(new BigDecimal("50"));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> rechercherVehiculesTarifSuperieurOuEgalA80() {
+        return vehiculeRepo.findByTarifJournalierGreaterThanEqual(new BigDecimal("80"));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> rechercherVehiculesDisponiblesParMarque(String marque) {
+        return vehiculeRepo.findByMarqueAndStatut(marque, StatutVehicule.DISPONIBLE);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> rechercherVehiculesSUVouBerline() {
+        return vehiculeRepo.findByCategorieOrCategorie(CategorieVehicule.SUV, CategorieVehicule.BERLINE);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> rechercherVehiculesParMarqueTarifInferieurA100(String marque) {
+        return vehiculeRepo.findByMarqueAndTarifJournalierLessThan(marque, new BigDecimal("100"));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> recupererVehiculesDisponiblesParTarifCroissant() {
+        return vehiculeRepo.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> recupererVehiculesParTarifDecroissant() {
+        return vehiculeRepo.findAllByOrderByTarifJournalierDesc();
     }
 }

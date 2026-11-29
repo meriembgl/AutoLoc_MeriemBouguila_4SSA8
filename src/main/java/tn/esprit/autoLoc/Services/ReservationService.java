@@ -9,6 +9,7 @@ import tn.esprit.autoLoc.entities.Client;
 import tn.esprit.autoLoc.entities.Reservation;
 
 import java.util.List;
+import java.time.LocalDate;
 
 @Service
 @RequiredArgsConstructor
@@ -74,6 +75,18 @@ public class ReservationService implements IReservationService {
     @Transactional(readOnly = true)
     public List<Object[]> countReservationsByClient() {
         return reservationRepo.countReservationsByClient();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Reservation> rechercherReservationsDebutApres(LocalDate date) {
+        return reservationRepo.findByDateDebutAfter(date);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Reservation> rechercherReservationsFinAvant(LocalDate date) {
+        return reservationRepo.findByDateFinBefore(date);
     }
 
 }

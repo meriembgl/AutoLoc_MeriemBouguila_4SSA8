@@ -7,6 +7,7 @@ import tn.esprit.autoLoc.Repositories.MaintenanceRepositorie;
 import tn.esprit.autoLoc.entities.Maintenance;
 
 import java.util.List;
+import java.time.LocalDate;
 
 @Service
 @RequiredArgsConstructor
@@ -49,6 +50,12 @@ public class MaintenanceService implements IMaintenanceService {
             throw new RuntimeException("Maintenance introuvable : " + id);
         }
         maintenanceRepo.deleteById(id);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Maintenance> rechercherMaintenancesParDateFinEntre(LocalDate dateDebut, LocalDate dateFin) {
+        return maintenanceRepo.findByDateFinBetween(dateDebut, dateFin);
     }
 
 }

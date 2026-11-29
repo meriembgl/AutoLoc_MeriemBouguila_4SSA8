@@ -52,6 +52,56 @@ public class VehiculeController {
         return vehiculeService.recupereVehiculeParStatut(statut);
     }
 
+    @GetMapping("/marqueContient/{marque}")
+    public List<Vehicule> rechercherParMarqueContenant(@PathVariable String marque) {
+        return vehiculeService.rechercherVehiculesParMarqueContenant(marque);
+    }
+
+    @GetMapping("/modeleCommencePar/{modele}")
+    public List<Vehicule> rechercherParModeleCommencantPar(@PathVariable String modele) {
+        return vehiculeService.rechercherVehiculesParModeleCommencantPar(modele);
+    }
+
+    @GetMapping("/tarifSuperieurA100")
+    public List<Vehicule> rechercherTarifSuperieurA100() {
+        return vehiculeService.rechercherVehiculesTarifSuperieurA100();
+    }
+
+    @GetMapping("/tarifInferieurA50")
+    public List<Vehicule> rechercherTarifInferieurA50() {
+        return vehiculeService.rechercherVehiculesTarifInferieurA50();
+    }
+
+    @GetMapping("/tarifSuperieurOuEgalA80")
+    public List<Vehicule> rechercherTarifSuperieurOuEgalA80() {
+        return vehiculeService.rechercherVehiculesTarifSuperieurOuEgalA80();
+    }
+
+    @GetMapping("/disponiblesParMarque/{marque}")
+    public List<Vehicule> rechercherDisponiblesParMarque(@PathVariable String marque) {
+        return vehiculeService.rechercherVehiculesDisponiblesParMarque(marque);
+    }
+
+    @GetMapping("/categorieSUVouBerline")
+    public List<Vehicule> rechercherSUVouBerline() {
+        return vehiculeService.rechercherVehiculesSUVouBerline();
+    }
+
+    @GetMapping("/marque/{marque}/tarifInferieurA100")
+    public List<Vehicule> rechercherParMarqueEtTarifInferieurA100(@PathVariable String marque) {
+        return vehiculeService.rechercherVehiculesParMarqueTarifInferieurA100(marque);
+    }
+
+    @GetMapping("/disponiblesParTarifCroissant")
+    public List<Vehicule> recupererDisponiblesParTarifCroissant() {
+        return vehiculeService.recupererVehiculesDisponiblesParTarifCroissant();
+    }
+
+    @GetMapping("/parTarifDecroissant")
+    public List<Vehicule> recupererParTarifDecroissant() {
+        return vehiculeService.recupererVehiculesParTarifDecroissant();
+    }
+
     @GetMapping( "/getVehiculesByAgence/{idAgence}")
     public List<Vehicule> getVehiculesByAgence(@PathVariable Long idAgence) {
         return vehiculeService.getVehiculesByAgence(idAgence);

@@ -9,6 +9,7 @@ import tn.esprit.autoLoc.entities.enums.CategorieVehicule;
 import tn.esprit.autoLoc.entities.enums.StatutVehicule;
 
 import java.util.List;
+import java.math.BigDecimal;
 
 @Repository
 public interface VehiculeRepositorie extends JpaRepository<Vehicule, Long> {
@@ -17,6 +18,26 @@ public interface VehiculeRepositorie extends JpaRepository<Vehicule, Long> {
     List<Vehicule> findByCategorie(CategorieVehicule categorie);
 
     List<Vehicule> findByStatut(StatutVehicule statut);
+
+    List<Vehicule> findByMarqueContaining(String marque);
+
+    List<Vehicule> findByModeleStartingWith(String modele);
+
+    List<Vehicule> findByTarifJournalierGreaterThan(BigDecimal tarif);
+
+    List<Vehicule> findByTarifJournalierLessThan(BigDecimal tarif);
+
+    List<Vehicule> findByTarifJournalierGreaterThanEqual(BigDecimal tarif);
+
+    List<Vehicule> findByMarqueAndStatut(String marque, StatutVehicule statut);
+
+    List<Vehicule> findByCategorieOrCategorie(CategorieVehicule categorie1, CategorieVehicule categorie2);
+
+    List<Vehicule> findByMarqueAndTarifJournalierLessThan(String marque, BigDecimal tarif);
+
+    List<Vehicule> findByStatutOrderByTarifJournalierAsc(StatutVehicule statut);
+
+    List<Vehicule> findAllByOrderByTarifJournalierDesc();
 
     @Query("SELECT v FROM Vehicule v WHERE v.agence.idAgence = :idAgence")
     List<Vehicule> getVehiculesByAgence(@Param("idAgence") Long idAgence);
